@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #f7f7f7;
+  --foreground: #171717;
+  --muted: #737373;
+  --line: #e5e5e5;
+  --surface: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--background); }
+body {
+  min-height: 100%; margin: 0; background: var(--background); color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #d4d4d4; color: #111; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: #525252; }
+
+/* Calm monochrome surfaces */
+.bg-slate-50 { background-color: #f7f7f7 !important; }
+.bg-white { background-color: #fff !important; }
+.text-slate-900, .text-slate-800 { color: #171717 !important; }
+.text-slate-700, .text-slate-600 { color: #525252 !important; }
+.text-slate-500, .text-slate-400 { color: #737373 !important; }
+.border-slate-200, .border-slate-300 { border-color: #e5e5e5 !important; }
+
+section.mb-6, section.rounded-lg, section.rounded-xl {
+  border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 3%); padding: 22px;
+}
+section h2 { letter-spacing: -0.02em; }
+
+button, input, select, textarea { font: inherit; }
+button { transition: background-color .15s ease, border-color .15s ease, transform .15s ease; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 2px solid #737373; outline-offset: 2px;
+}
+button.rounded, button.rounded-md, button.rounded-lg {
+  border-radius: 8px; min-height: 36px; padding: 8px 13px; font-weight: 600;
+}
+.bg-slate-900 { background-color: #171717 !important; }
+.hover\\:bg-slate-700:hover { background-color: #404040 !important; }
+.border { border-color: #e5e5e5; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  border: 1px solid #dedede; border-radius: 8px; background: #fff; color: #171717;
+  min-height: 38px; padding: 8px 11px; max-width: 100%;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: #171717; }
+input::placeholder, textarea::placeholder { color: #a3a3a3; }
+label { color: #525252; }
+
+/* Tables stay readable on smaller screens */
+table { border-collapse: collapse; font-size: 13px; }
+thead { color: #737373; }
+th { font-weight: 600; letter-spacing: .035em; }
+td, th { padding-top: 11px; padding-bottom: 11px; }
+tbody tr { border-color: #ededed !important; }
+tbody tr:hover { background: #fafafa; }
+
+/* Neutral status pills and notices */
+.rounded.px-2.py-0\\.5, span.inline-block.rounded { border-radius: 999px; }
+[role="alert"] { border-radius: 9px; }
+
+@media (max-width: 640px) {
+  section.mb-6, section.rounded-lg, section.rounded-xl { padding: 16px; border-radius: 12px; }
+  main.mx-auto { padding-left: 16px; padding-right: 16px; }
+}
